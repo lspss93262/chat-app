@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Portfolio Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🗂 My Portfolio Dashboard</h1>
+
+    <div class="card">
+      <button onclick="goHome()">← Back to Main Page</button>
+    </div>
+
+    <div class="card">
+      <h2>My Entries</h2>
+      <table id="dashboardTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Asset Name</th>
+            <th>Amount</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="dashboardTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Add New Entry</h3>
+      <input type="date" id="newDate">
+      <input type="text" id="newAssetName" placeholder="Asset Name">
+      <input type="number" id="newAmount" placeholder="Amount">
+      <button onclick="addDashboardEntry()">Add Entry</button>
+    </div>
+
+    <div class="card">
+      <h3>Charts</h3>
+      <canvas id="barChart"></canvas>
+
+      <div style="margin-bottom:10px; margin-top:20px;">
+        <label>Select Date for Pie Chart:</label>
+        <select id="pieDateSelector" onchange="updatePieChart()"></select>
+      </div>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Portfolio Metrics</h3>
+      <div>Total Value: <span id="totalValue"></span></div>
+      <div>CAGR: <span id="cagrValue"></span></div>
+      <div>Volatility: <span id="volatilityValue"></span></div>
+      <div>Sharpe Ratio: <span id="sharpeValue"></span></div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

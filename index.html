@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Portfolio Manager</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>📊 Portfolio Manager (Cloud)</h1>
+
+  <!-- LOGIN -->
+  <div class="card" id="authSection">
+    <h2>Login / Register</h2>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <button onclick="register()">Register</button>
+  </div>
+
+  <!-- APP -->
+  <div id="appSection" style="display:none">
+
+    <div class="card">
+      <button onclick="logout()">Logout</button>
+    </div>
+    
+    <div class="card">
+      <h2>Add Entry</h2>
+      <input type="date" id="date">
+      <input type="text" id="assetName" placeholder="Asset Name">
+      <input type="number" id="amount" placeholder="Amount">
+      <button onclick="addEntry()">Add</button>
+    </div>
+
+    <div class="card">
+      <h2>Portfolio Over Time</h2>
+      <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Asset Allocation</h2>
+      <div style="margin-bottom:10px;">
+        <label>Select Date:</label>
+        <select id="pieDateSelector" onchange="updatePieChart()"></select>
+      </div>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>📊 Portfolio Metrics</h2>
+
+      <p><strong>Total Value:</strong> <span id="totalValue">-</span></p>
+      <p><strong>CAGR:</strong> <span id="cagrValue">-</span></p>
+      <p><strong>Volatility:</strong> <span id="volatilityValue">-</span></p>
+      <p><strong>Sharpe Ratio:</strong> <span id="sharpeValue">-</span></p>
+
+    </div>
+
+    <div style="margin-top: 20px;">
+        <button onclick="goToDashboard()" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">
+        Go to Dashboard
+        </button>
+    </div>
+
+    <script>
+        function goToDashboard() {
+            window.location.href = "dashboard.html"; // Path to your dashboard page
+         }
+    </script>
+
+
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
